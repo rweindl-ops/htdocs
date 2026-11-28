@@ -1,0 +1,53 @@
+{\rtf1\ansi\deff0\ansicpg1252
+{\fonttbl{\f0\fswiss Helvetica;}{\f1\fmodern Courier;}}
+\viewkind4\uc1\pard\sa180\sl276\slmult1\f0\fs24
+{\pard\qc\b\fs36 Toshiba AT100-100 \u8211? APX- und Notfallwiederherstellung\par}
+{\pard\qc\fs20 Recherche- und Arbeitsstand vom 28.11.2026\par}
+{\pard\sa240\par}
+{\pard\b\fs30 1. Ausgangslage und Ziel\par}
+{\pard\sa120 1.1 Ger\u228?t: Toshiba AT100-100 (THRiVE), WLAN-Ausf\u252?hrung.\par}
+{\pard\sa120 1.2 Installierter Stand laut bisheriger Ger\u228?teangaben: Android 3.2.1 Honeycomb, Build HTK55D.36.5.0003; Kernel 2.6.36.3-00020-g3d351b6.\par}
+{\pard\sa120 1.3 Ziel des Projekts: Android 4.0.4 (ICS) auf dem Tablet installieren. Als Kandidat liegt das DaleNet-Thrive-ROM v2.1.1 vor. Dieses basiert auf dem US-Build IMM76D.01.000072314 und wurde f\u252?r das AT105/THRiVE ver\u246?ffentlicht.\par}
+{\pard\sa120 1.4 Bevorzugter Installationsweg: Recovery-Installation von einer externen SD-Karte. Die vorbereitete 16-GB-SD-Karte wurde vom Nutzer ausdr\u252?cklich mit FAT32 formatiert.\par}
+{\pard\sa180 1.5 Der interne Speicher enth\u228?lt nach Angabe des Nutzers keine aufzubewahrenden Daten. Das DaleNet-Installationsskript l\u246?scht dennoch System, Daten, Cache und internen Speicher.\par}
+{\pard\b\fs30 2. APX-Modus beim Toshiba AT100\par}
+{\pard\sa120 2.1 In einem ger\u228?tespezifischen Beitrag im 4PDA-THRiVE/AT100-Forum wird ein APX-Modus f\u252?r das Toshiba AT100 beschrieben. APX ist der fr\u252?he NVIDIA-Tegra-Wiederherstellungsmodus; der Bildschirm bleibt dabei normalerweise schwarz.\par}
+{\pard\sa120 2.2 Die dort beschriebene Tastenkombination lautet sinngem\u228?\u223?: Tablet ausschalten, hintere Abdeckung \u246?ffnen, den kleinen goldenen Taster in der vorgesehenen \u214?ffnung mit einem d\u252?nnen Werkzeug gedr\u252?ckt halten und gleichzeitig die Einschalttaste ungef\u228?hr drei Sekunden bet\u228?tigen. Anschlie\u223?end beide loslassen.\par}
+{\pard\sa120 2.3 Als Erkennungsmerkmal am PC nennt der Beitrag ein NVIDIA-APX-/USB-Boot-Recovery-Ger\u228?t. Als USB-Kennung wird in den gefundenen Hinweisen 0955:7820 genannt. Ein passender Toshiba-APX-USB-Treiber wird im Forum ebenfalls erw\u228?hnt.\par}
+{\pard\sa180 2.4 WICHTIGER STATUS: Der APX-Modus wurde an unserem konkreten AT100-100 bisher NICHT selbst ausprobiert. Die Angaben stammen aus einer ger\u228?tespezifischen Community-Anleitung und sind noch keine eigene Funktionsbest\u228?tigung.\par}
+{\pard\b\fs30 3. Dokumentiertes Toshiba-Rettungswerkzeug\par}
+{\pard\sa120 3.1 Im selben THRiVE/AT100-Forenbereich wurde ein separates APX/NvFlash-Rollback-Werkzeug von Dalepl beschrieben. Es soll ein AT100 von unterschiedlichen Firmwarest\u228?nden \u8211? einschlie\u223?lich Android 4.0.4 ICS \u8211? auf das originale Honeycomb 3.2.1 zur\u252?cksetzen k\u246?nnen.\par}
+{\pard\sa120 3.2 In den Beitragsangaben werden eine Ver\u246?ffentlichung vom 06.03.2013 sowie eine Werkzeug-/Anleitungsver\u246?ffentlichung vom 26.08.2014 genannt. Als Bestandteil wird die Batchdatei nvf_enc.bat erw\u228?hnt, die den APX/NvFlash-Wiederherstellungsvorgang startet.\par}
+{\pard\sa120 3.3 In den damaligen Forenbeitr\u228?gen werden erfolgreiche Wiederherstellungen durch Nutzer berichtet. Das ist ein positiver Hinweis, ersetzt aber keine Pr\u252?fung des konkreten Archivs und seiner Dateien.\par}
+{\pard\sa180 3.4 DOWNLOADSTATUS: Das vollst\u228?ndige Dalepl-Archiv konnte bei dieser Recherche noch nicht beschafft und verifiziert werden. Ein im Forum genannter Mega-Link ist nur unvollst\u228?ndig \u252?berliefert; ein genannter Yandex-Link war beim Abruf nicht erreichbar. Es liegt deshalb derzeit KEIN gepr\u252?ftes, einsatzbereites AT100-APX-Rettungspaket vor.\par}
+{\pard\b\fs30 4. Abgrenzung zu anderen Toshiba-Ger\u228?ten und Werkzeugen\par}
+{\pard\sa120 4.1 Das Toshiba AC100 und das Folio 100 sind andere Ger\u228?te. Anleitungen, Images, NvFlash-Pakete oder Bootloader-Dateien f\u252?r diese Modelle d\u252?rfen nicht als AT100-kompatibel vorausgesetzt werden.\par}
+{\pard\sa120 4.2 Das zuvor getestete DaleNet Universal Easy Flash Tool ist nicht mit dem hier beschriebenen Dalepl-APX/NvFlash-Rollback-Werkzeug gleichzusetzen.\par}
+{\pard\sa120 4.3 APX-Erkennung allein bedeutet noch keine Wiederherstellbarkeit. Erforderlich sind ein zum AT100 passendes Paket, geeignete Tegra-/NvFlash-Dateien und gegebenenfalls ger\u228?tespezifische Signatur- oder Schl\u252?sseldaten.\par}
+{\pard\b\fs30 5. Bezug zum DaleNet-ICS-ROM v2.1.1\par}
+{\pard\sa120 5.1 Das im Git-Verzeichnis EXCHANGE vorhandene Updater-Skript wurde gepr\u252?ft. Es l\u246?scht /system, /data, /cache und den internen Speicher (/sdcard).\par}
+{\pard\sa120 5.2 Au\u223?erdem schreibt es boot.img auf mmcblk0p2, blob auf die Tegra-Partition p6 und recovery.img auf mmcblk0p1. Damit werden nicht nur Android-Dateien, sondern auch Bootloader und Recovery ersetzt.\par}
+{\pard\sa120 5.3 Das Skript enth\u228?lt keine erkennbare Ger\u228?tepr\u252?fung (assert), die vor dem Schreiben die genaue Ger\u228?tevariante absichert. Die Partitionszuordnung ist im Skript fest eingetragen.\par}
+{\pard\sa180 5.4 Konsequenz: Das APX/NvFlash-Rollback w\u228?re eine wertvolle m\u246?gliche R\u252?ckfallebene, ist aber erst dann als Rettungsplan belastbar, wenn das passende Archiv beschafft und dessen Inhalt f\u252?r das AT100 verifiziert wurde.\par}
+{\pard\b\fs30 6. Aktueller Projektstand\par}
+{\pard\sa120 6.1 16-GB-SD-Karte: vorbereitet und FAT32-formatiert.\par}
+{\pard\sa120 6.2 Mini-USB-Kabel: vorhanden; am Toshiba bisher noch nicht angeschlossen.\par}
+{\pard\sa120 6.3 APX-Modus: f\u252?r das AT100 in einer Community-Anleitung beschrieben, am eigenen Ger\u228?t noch nicht verifiziert.\par}
+{\pard\sa120 6.4 Dalepl-APX/NvFlash-Rettungsarchiv: noch nicht verf\u252?gbar bzw. nicht verifiziert.\par}
+{\pard\sa120 6.5 DaleNet-ICS-ROM v2.1.1 und dessen Updater-Skript: im Git-Projekt vorhanden und inhaltlich teilweise ausgewertet.\par}
+{\pard\b\fs30 7. N\u228?chste sinnvolle Arbeitsschritte\par}
+{\pard\sa120 7.1 Das vollst\u228?ndige Dalepl-Archiv aus einer noch erreichbaren Original- oder Spiegelquelle beschaffen. Keine Ersatzdateien f\u252?r AC100/Folio 100 verwenden.\par}
+{\pard\sa120 7.2 Vor einem Einsatz Archivinhalt, Dateinamen, Skripte, enthaltene Images und Modellbezug pr\u252?fen. Insbesondere feststellen, ob das Paket ausdr\u252?cklich das Toshiba AT100/THRiVE unterst\u252?tzt.\par}
+{\pard\sa120 7.3 Erst nach Vorliegen eines verifizierten Pakets entscheiden, ob und wie der APX-Modus am Tablet verwendet wird. Bis dahin keine NvFlash-Schreiboperationen ausf\u252?hren.\par}
+{\pard\sa120 7.4 Danach den geplanten Recovery-Installationsweg f\u252?r DaleNet ICS weiter vorbereiten. Das APX-Rollback bleibt eine m\u246?gliche Notfalloption, nicht eine bereits garantierte Rettung.\par}
+{\pard\b\fs30 8. Quellen und Fundstellen\par}
+{\pard\sa120 8.1 4PDA-Forum, Toshiba THRiVE/AT100, APX-Modus und APX-USB-Treiber (Beitragsbereich um Seite/Beitrag 151 ff.):\par}
+{\pard\sa60\ul https://4pda.to/forum/index.php?showtopic=256291&st=140\ulnone\par}
+{\pard\sa120 8.2 4PDA-Forum, Toshiba THRiVE/AT100, Dalepl APX/NvFlash-Rollback-Werkzeug und Erfahrungsberichte (Beitr\u228?ge um M\u228?rz 2013 und August 2014):\par}
+{\pard\sa60\ul https://4pda.to/forum/index.php?showtopic=256291\ulnone\par}
+{\pard\sa120 8.3 Projektdatei: EXCHANGE/DaleNet_Thrive_AT105_ICS_4.0.4_v2.1.1_updater-script.txt im GitHub-Repository rweindl-ops/htdocs.\par}
+{\pard\sa120 8.4 Projektdateien: EXCHANGE/blob, EXCHANGE/boot.img und EXCHANGE/recovery.img im selben Repository.\par}
+{\pard\sa240\par}
+{\pard\b\fs22 Zusammenfassung\par}
+{\pard\sa120 F\u252?r das Toshiba AT100 ist ein APX-Modus sowie ein historisches Dalepl-NvFlash-Rollback-Verfahren in der Community dokumentiert. Das ist eine konkrete m\u246?gliche Rettungsperspektive. Das eigentliche Rettungsarchiv ist jedoch noch nicht beschafft und gepr\u252?ft. Bis dahin darf APX nicht als garantierte Wiederherstellung angesehen werden.\par}
+}
