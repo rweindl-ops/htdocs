@@ -1,0 +1,49 @@
+{\rtf1\ansi\deff0\ansicpg1252
+{\fonttbl{\f0\fswiss Helvetica;}{\f1\fmodern Courier;}}
+\viewkind4\uc1\pard\sa180\sl276\slmult1\f0\fs24
+{\pard\qc\b\fs36 Toshiba AT100-100 – CWM, Custom-ROMs und LineageOS\par}
+{\pard\qc\fs20 Recherche-Nachtrag vom 28.11.2026\par}
+{\pard\sa240\par}
+{\pard\b\fs30 1. Ausgangslage\par}
+{\pard\sa120 1.1 Gerät: Toshiba AT100-100/16GB (THRiVE), WLAN-Version. Bekannter Softwarestand: Android 3.2.1, Build HTK55D.36.5.0003. Ziel ist ein funktionsfähiges Custom-Recovery als Voraussetzung für die Installation einer Custom-ROM mit Google-Diensten.\par}
+{\pard\sa120 1.2 Die Toshiba-Stock-Recovery findet das auf die FAT32-SD-Karte kopierte DaleNet-Updatepaket, bricht aber bei „Verifying update package“ mit „E: signature verification failed“ ab. Das Paket wurde dadurch nicht installiert; es wurden keine Partitionen verändert.\par}
+{\pard\b\fs30 2. CWM-Recovery: gefundene Varianten\par}
+{\pard\sa120 2.1 In einem 4PDA-Entwicklerthread für Toshiba THRiVE/AT100 werden folgende CWM-Pakete genannt: CWM_6.0.2.8_Touch_Thrive10.zip (ca. 4,83 MB), CWM_6.0.3.2_NonTouch_Thrive10.zip (ca. 4,92 MB) und CWM_5.5.0.4_Thrive10.zip (ca. 4,43 MB). Spätere Beiträge erwähnen außerdem CWM 6.0.3.7.\par}
+{\pard\sa120 2.2 WICHTIG: Die genannten ZIP-Dateien sind Update-Pakete, die aus einem bereits funktionierenden Custom-Recovery heraus installiert werden. Sie sind kein Einstieg aus der Toshiba-Stock-Recovery. Wegen deren Signaturprüfung würden diese ZIP-Dateien dort voraussichtlich ebenfalls abgewiesen.\par}
+{\pard\sa120 2.3 Ein separates Recovery-Image namens recovery-cwm10.img (ca. 4,71 MB) wird in älteren Anleitungen als Bestandteil des DaleNet Universal Easy Flash Tool-Archivs beschrieben. Die dort dokumentierte Installation erfolgt über Fastboot mit dem Recovery-Image.\par}
+{\pard\sa180 2.4 DOWNLOADSTATUS: Für keines dieser CWM-Images liegt derzeit eine heruntergeladene und geprüfte Binärdatei vor. Der bekannte ursprüngliche DaleNet-Downloadserver liefert beim Abruf HTTP 502. Es wird deshalb ausdrücklich kein Flash-Befehl empfohlen.\par}
+{\pard\b\fs30 3. DaleNet-Verfahren und Build-Unterstützung\par}
+{\pard\sa120 3.1 Der Android.com.pl-Thread „DaleNet – Universal Easy Flash Tool“ nennt den Build HTK55D.36.5.0003 ausdrücklich in der Liste unterstützter Softwarestände.\par}
+{\pard\sa120 3.2 Das beschriebene Verfahren nutzt einen temporären Root-Exploit, um Bootloader/Fastboot-Zugriff herzustellen und unter anderem ein gerootetes Boot-Image sowie ClockworkMod Recovery einzurichten.\par}
+{\pard\sa120 3.3 Der ursprüngliche Download DaleNet-Thrive_Universal_Easy_Flash_Tool-v2.8.1.zip war über den dort verlinkten Host beim Abruf nicht verfügbar (HTTP 502). Das zuvor vom Nutzer bereits getestete DaleNet-Tool darf nicht ohne Nachweis einer anderen, funktionierenden Version erneut als Lösung vorgeschlagen werden.\par}
+{\pard\sa180 3.4 Die explizite Nennung des Builds HTK55D.36.5.0003 ist ein positiver Kompatibilitätshinweis für das damalige Verfahren. Sie ist keine Garantie für jede Hardware-Revision oder Produktvariante und ersetzt keine Prüfung des konkreten Pakets.\par}
+{\pard\b\fs30 4. Custom-ROM-Spuren: CM10 und CM10.1\par}
+{\pard\sa120 4.1 Für das Geräteprojekt tostab03 existieren öffentliche Quellcode-Repositories für CyanogenMod 10 und CyanogenMod 10.1. Diese enthalten Gerätekonfigurationen, Build-Dateien, Kernel-/Recovery-Konfiguration und Listen proprietärer Gerätedateien.\par}
+{\pard\sa120 4.2 CM10-Quellcode: https://github.com/nothingisdead/tostab03_device_cm10\par}
+{\pard\sa120 4.3 CM10.1-Quellcode: https://github.com/pio-masaki/CM10.1_device_tostab03\par}
+{\pard\sa120 4.4 In älteren Forenbeiträgen werden außerdem konkrete ROM-Bezeichnungen genannt, darunter CM10-Convoluted_Crocodile-U3.zip sowie Kuroikaze/CM10. Die historischen Paketnamen sind damit identifiziert; ein aktueller, funktionierender und geprüfter Download dieser ROM-ZIPs wurde jedoch nicht gefunden.\par}
+{\pard\sa180 4.5 Die vorhandenen GitHub-Repositories sind Quellcode-Repositories, keine fertigen installierbaren ROM-ZIPs. Aus dem Vorhandensein der Build-Dateien folgt nicht, dass ein fertiges ROM-Image oder ein vollständiges Recovery-Binary dort bereitliegt.\par}
+{\pard\b\fs30 5. LineageOS und neuere Android-Versionen\par}
+{\pard\sa120 5.1 Für das Toshiba AT100/THRiVE wurde bei dieser Recherche kein gepflegtes offizielles LineageOS-Geräteprojekt und kein verifiziertes aktuelles LineageOS-Installationspaket gefunden.\par}
+{\pard\sa120 5.2 Ältere Community-Arbeiten an OmniROM für das Gerät erwähnen Android 4.4.4 bzw. 5.1, sind aber als Work in Progress beschrieben. Sie sind daher nicht als fertige, verlässlich installierbare ROM einzustufen.\par}
+{\pard\sa180 5.3 Praktisch greifbarer als LineageOS sind die historischen Android-Versionen CM10 (Android 4.1.1) und CM10.1 (Android 4.2). Auch dafür fehlt bislang ein geprüftes fertiges ROM-Paket.\par}
+{\pard\b\fs30 6. Sicherheits- und Installationshinweise\par}
+{\pard\sa120 6.1 Kein CWM-/TWRP-Image flashen, solange Herkunft, Gerätezuordnung, Dateiintegrität und Partitionsziel nicht geprüft sind.\par}
+{\pard\sa120 6.2 Keine Fastboot-Schreibbefehle und keine NvFlash-Schreiboperationen auf Verdacht ausführen. Zuerst muss ein passendes Recovery-Image und ein nachvollziehbarer Wiederherstellungsweg vorliegen.\par}
+{\pard\sa120 6.3 In den Thrive-CWM-Hinweisen wird ausdrücklich vor den Funktionen „format /sdcard“ und „Partition SD Card“ gewarnt. Diese Funktionen können beim Thrive zu einem dauerhaften Brick führen. Auch ROM Manager soll auf diesem Gerät nicht verwendet werden.\par}
+{\pard\sa180 6.4 Die DaleNet-ICS-ROM v2.1.1 bleibt eine mögliche erste Custom-ROM-Basis. Ihr Updater-Skript schreibt jedoch Bootloader-/Recovery-nahe Partitionen und löscht System, Daten, Cache sowie den internen Speicher. Ein funktionierendes Custom-Recovery allein macht das Paket noch nicht automatisch zur passenden Wahl für jede AT100-Variante.\par}
+{\pard\b\fs30 7. Quellen und Fundstellen\par}
+{\pard\sa120 7.1 Android.com.pl – DaleNet Universal Easy Flash Tool, Build-Unterstützung und Installationskonzept:\par}
+{\pard\ul https://forum.android.com.pl/topic/50700-rootcwmtoolat100dalenet-thrive-universal-easy-flash-tool-by-dalepl\ulnone\par}
+{\pard\sa120 7.2 4PDA – Toshiba THRiVE/AT100 Firmware- und CWM-Thread (CWM-Versionen und Installationshinweise):\par}
+{\pard\ul https://4pda.to/forum/index.php?showtopic=313140&st=40\ulnone\par}
+{\pard\sa120 7.3 GitHub – CM10-Gerätequellen tostab03:\par}
+{\pard\ul https://github.com/nothingisdead/tostab03_device_cm10\ulnone\par}
+{\pard\sa120 7.4 GitHub – CM10.1-Gerätequellen tostab03:\par}
+{\pard\ul https://github.com/pio-masaki/CM10.1_device_tostab03\ulnone\par}
+{\pard\sa120 7.5 Frandroid – historischer Toshiba Thrive Root-/CWM-Leitfaden:\par}
+{\pard\ul https://www.frandroid.com/actualites-generales/111777_rooter-toshiba-thrive\ulnone\par}
+{\pard\sa240\par}
+{\pard\b\fs22 Zusammenfassung\par}
+{\pard\sa120 Das passende historische CWM-Verfahren ist nachvollziehbar: Das separate recovery-cwm10.img aus dem DaleNet-Tool-Archiv wurde über Fastboot installiert. Die bekannten CWM-ZIPs sind dagegen nur für ein bereits vorhandenes Custom-Recovery gedacht. Für CM10/CM10.1 existieren Gerätequellen und historische ROM-Namen, aber noch kein geprüftes fertiges ROM-Archiv. Ein aktuelles LineageOS für das AT100 ist nicht belegt. Der nächste Engpass bleibt die Beschaffung und Prüfung eines echten AT100-kompatiblen Recovery-Images.\par}
+}
