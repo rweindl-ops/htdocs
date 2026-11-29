@@ -111,4 +111,8 @@
 {\pard\sa120 14.2 Weitere Speichermounts: mmcblk0p8 (Major/Minor 179:8) wird als /mnt/sdcard (vfat, interner gemeinsamer Speicher) eingebunden. mmcblk1p1 (179:17) wird als /mnt/sdcard2 (vfat, externe SD-Karte) eingebunden.\\par}
 {\pard\sa120 14.3 Das Verzeichnis /dev/block/platform/sdhci-tegra.3 enthält die Unterverzeichnisse by-name und by-num sowie Links auf mmcblk0 und mmcblk0p1 bis mmcblk0p8. Die Inhalte der Unterverzeichnisse by-name und by-num sind mit dieser Abfrage noch nicht aufgelistet. Die genaue Zuordnung von Boot-, Recovery- und Blob-Partition ist daher noch offen.\\par}
 {\pard\sa120 14.4 Alle ausgeführten Abfragen waren lesend. Keine Partition wurde beschrieben oder verändert.\\par}
+{\pard\sb240\b\fs30 15. Prüfung by-name/by-num (29.11.2026)\par}
+{\pard\sa120 15.1 Die lesende Abfrage der Verzeichnisse /dev/block/platform/sdhci-tegra.3/by-name und by-num ergab in by-name ausschließlich die symbolischen Links p1 bis p8 auf /dev/block/mmcblk0p1 bis /dev/block/mmcblk0p8. Für by-num wurden keine Einträge ausgegeben. Die Verzeichnisnamen liefern daher keine zusätzliche semantische Partitionsbezeichnung.\\par}
+{\pard\sa120 15.2 Abgleich mit dem bereits untersuchten DaleNet-Updater-Skript: Dieses adressiert mmcblk0p1 als Recovery-Ziel, mmcblk0p2 als Boot-Ziel und den Pfad /dev/block/platform/sdhci-tegra.3/by-num/p6 als Blob-Ziel. Diese Angaben dokumentieren die Erwartungen des fremden Installationsskripts und sind noch keine unabhängige Bestätigung der aktuell auf dem Tablet vorhandenen Partitionsinhalte. Nicht flashen, bevor diese Zuordnung und die Gerätekompatibilität gesondert abgesichert sind.\\par}
+{\pard\sa120 15.3 Bisherige Abfragen waren ausschließlich lesend; keine Partition wurde verändert.\\par}
 }
