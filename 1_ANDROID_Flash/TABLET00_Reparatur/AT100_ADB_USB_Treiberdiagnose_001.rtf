@@ -1,0 +1,50 @@
+{\rtf1\ansi\deff0\ansicpg1252
+{\fonttbl{\f0\fswiss Helvetica;}{\f1\fmodern Courier;}}
+\viewkind4\uc1\pard\sa180\sl276\slmult1\f0\fs24
+{\pard\qc\b\fs36 Toshiba AT100-100 \u8211? ADB- und USB-Treiberdiagnose\par}
+{\pard\qc\fs20 Arbeitsstands-Nachtrag vom 29.11.2026\par}
+{\pard\sa240\par}
+{\pard\b\fs30 1. Ger\u228?t und Ziel\par}
+{\pard\sa120 1.1 Ger\u228?t: Toshiba AT100-100 / THRiVE, WLAN-Version, 16 GB.\par}
+{\pard\sa120 1.2 Bekannter Softwarestand: Android 3.2.1, Build HTK55D.36.5.0003; Kernel 2.6.36.3-00020-g3d351b6.\par}
+{\pard\sa120 1.3 Ziel des aktuellen Arbeitsschritts: ADB-Verbindung vom Windows-PC zum Tablet herstellen, um die Recovery-Partition zun\u228?chst ausschlie\u223?lich lesend untersuchen zu k\u246?nnen. Bislang wurden keine ADB-Schreibbefehle und keine Flash-Operationen ausgef\u252?hrt.\par}
+{\pard\b\fs30 2. PC-Umgebung und Platform Tools\par}
+{\pard\sa120 2.1 Betriebssystem des PCs: Windows 8.1. PowerShell ist die verwendete Konsole.\par}
+{\pard\sa120 2.2 Vorhandener Platform-Tools-Ordner: Y:\\FP02\\Software\\1_ANDROID\\0_PLATFORM\\platform-tools\\\par}
+{\pard\sa120 2.3 In diesem Ordner sind unter anderem adb.exe, fastboot.exe, AdbWinApi.dll und AdbWinUsbApi.dll vorhanden. Die vom Nutzer gelieferte Dateiliste weist insgesamt 13 Dateien und rund 17 MB aus; Zeitstempel der Dateien: 16.11.2026.\par}
+{\pard\sa120 2.4 Zus\u228?tzlich existiert eine ADB-Kopie von MyPhoneExplorer: C:\\Program Files\\MyPhoneExplorer\\DLL\\adb.exe. F\u252?r die Diagnose wird ausdr\u252?cklich die Platform-Tools-Version verwendet, um die MyPhoneExplorer-Kopie nicht versehentlich zu verwenden.\par}
+{\pard\sa120 2.5 ADB wird mit dem vollst\u228?ndigen Pfad gestartet:\par}
+{\pard\li360\f1\fs20 & "Y:\\FP02\\Software\\1_ANDROID\\0_PLATFORM\\platform-tools\\adb.exe" devices\par}
+{\pard\li0\f0\fs24 2.6 Beim ersten Start meldete ADB: daemon not running; starting now at tcp:5037; daemon started successfully. Anschlie\u223?end erschien „List of devices attached“ ohne Ger\u228?teeintrag. Nach einer Firewall-Freigabe wurde derselbe Test wiederholt; die Liste blieb leer.\par}
+{\pard\sa120 2.7 Der Nutzer meldete, dass zuvor eine Firewall die Ausf\u252?hrung verhindert hatte. Die Firewall-Freigabe beseitigte den Startfehler des ADB-Daemons, f\u252?hrte aber noch nicht zur Erkennung des Tablets durch ADB.\par}
+{\pard\b\fs30 3. USB-Erkennung unter Windows 8.1\par}
+{\pard\sa120 3.1 Das Cmdlet Get-PnpDevice ist in der vorhandenen Windows-8.1-PowerShell-Umgebung nicht verf\u252?gbar. Die Diagnose wurde deshalb mit dem unter Windows 8.1 vorhandenen WMI-Cmdlet Get-WmiObject durchgef\u252?hrt.\par}
+{\pard\sa120 3.2 WMI-Abfrage Win32_PnPEntity, gefiltert auf USB-Ger\u228?te und VID_0955, ergab unter anderem folgende Toshiba-Eintr\u228?ge:\par}
+{\pard\li360\f1\fs20 Status OK \u8211? Name AT100 \u8211? USB\\VID_0930&PID_7100&MI_00\\6&DEBB4A3&0&0000\par}
+{\pard\li360\f1\fs20 Status Error \u8211? Name Tostab03 \u8211? USB\\VID_0930&PID_7100&MI_01\\6&DEBB4A3&0&0001\par}
+{\pard\li0\f0\fs24 3.3 Au\u223?erdem wird ein USB-Verbundger\u228?t mit VID_0930&PID_7100 und derselben Ger\u228?teinstanz angezeigt. Das belegt, dass Windows das Toshiba physisch am USB-Anschluss erkennt.\par}
+{\pard\sa120 3.4 Detailabfrage f\u252?r MI_01 ergab:\par}
+{\pard\li360\f1\fs20 Name: Tostab03\par}
+{\pard\li360\f1\fs20 Status: Error\par}
+{\pard\li360\f1\fs20 ConfigManagerErrorCode: 28\par}
+{\pard\li360\f1\fs20 Service: leer\par}
+{\pard\li360\f1\fs20 Manufacturer: leer\par}
+{\pard\li360\f1\fs20 PNPDeviceID: USB\\VID_0930&PID_7100&MI_01\\6&DEBB4A3&0&0001\par}
+{\pard\li0\f0\fs24 3.5 Fehlercode 28 bedeutet, dass f\u252?r dieses Ger\u228?t kein passender Treiber installiert ist. Die Schnittstelle MI_00 wird dagegen als AT100 mit Status OK erkannt. Der aktuelle konkrete Engpass ist somit der fehlende Treiber f\u252?r die zweite Schnittstelle MI_01 (Tostab03), die f\u252?r ADB ben\u246?tigt wird.\par}
+{\pard\b\fs30 4. Aktueller Befund\par}
+{\pard\sa120 4.1 Die USB-Verbindung und die physische Erkennung des Toshiba funktionieren. Windows erkennt das AT100 als USB-Ger\u228?t.\par}
+{\pard\sa120 4.2 ADB-Daemon startet erfolgreich auf TCP-Port 5037, aber „adb devices“ zeigt bislang keine Ger\u228?te.\par}
+{\pard\sa120 4.3 Die Windows-PnP-Instanz Tostab03 (MI_01) hat Fehlercode 28. Es fehlt ein Treiber f\u252?r diese Schnittstelle. Dies ist derzeit die naheliegende Ursache daf\u252?r, dass ADB das Tablet nicht auflistet.\par}
+{\pard\sa120 4.4 Es wurde in der bisherigen USB-Abfrage kein NVIDIA-APX-Ger\u228?t mit VID_0955 gefunden. APX wurde am eigenen Tablet noch nicht aktiviert oder getestet; aus dem aktuellen Befund folgt daher keine Aussage \u252?ber die Funktionsf\u228?higkeit des APX-Modus.\par}
+{\pard\b\fs30 5. N\u228?chster Diagnose-Schritt\par}
+{\pard\sa120 5.1 Als N\u228?chstes soll mit folgender Windows-8.1-kompatibler WMI-Abfrage gepr\u252?ft werden, ob Windows bereits einen signierten Treibereintrag f\u252?r eine der beiden Toshiba-Schnittstellen kennt:\par}
+{\pard\li360\f1\fs20 Get-WmiObject Win32_PnPSignedDriver | Where-Object {$_.DeviceID -like '*VID_0930&PID_7100*'} | Format-Table DeviceName,DriverProviderName,DriverVersion,InfName -AutoSize\par}
+{\pard\li0\f0\fs24 5.2 Diese Abfrage ist noch NICHT ausgef\u252?hrt. Ihr Ergebnis ist offen. Erst danach wird entschieden, welcher konkrete Toshiba-/ADB-Treiber erforderlich ist. Noch keine Treiberinstallation oder manuelle Treiberzuweisung vornehmen, bis der vorhandene Treiberstand gekl\u228?rt ist.\par}
+{\pard\sa120 5.3 Nach erfolgreicher Treiberzuweisung: ADB-Ger\u228?teliste erneut pr\u252?fen und eine eventuelle RSA-Best\u228?tigungsabfrage auf dem Tablet best\u228?tigen. Erst wenn ADB das Tablet korrekt erkennt, mit rein lesenden Abfragen fortfahren.\par}
+{\pard\b\fs30 6. Sicherheitsgrenzen\par}
+{\pard\sa120 6.1 Bis zur erfolgreichen ADB-Verbindung keine Partitionen beschreiben, keine Recovery flashen und keine NvFlash-/Fastboot-Schreiboperationen ausf\u252?hren.\par}
+{\pard\sa120 6.2 Das urspr\u252?ngliche DaleNet-Updatepaket wurde zuvor von der Toshiba-Stock-Recovery wegen „E: signature verification failed“ abgewiesen. Das Paket wurde nicht installiert; dadurch wurden keine Partitionen ver\u228?ndert.\par}
+{\pard\sa120 6.3 Die vorhandene DaleNet-ROM ist ein vollst\u228?ndiges ROM-Paket. Das untersuchte Updater-Skript l\u246?scht System, Daten, Cache und internen Speicher und schreibt unter anderem boot.img, blob und recovery.img auf fest eingetragene Partitionen. Es darf nicht als harmloses Update behandelt werden.\par}
+{\pard\b\fs30 7. Zusammenfassung f\u252?r die Fortsetzung\par}
+{\pard\sa120 Windows 8.1 erkennt das Toshiba AT100 \u252?ber USB (VID_0930&PID_7100). Die Schnittstelle MI_00 wird als AT100 mit Status OK erkannt. Die zweite Schnittstelle MI_01 erscheint als Tostab03 mit ConfigManagerErrorCode 28 \u8211? Treiber fehlt. ADB selbst startet, listet aber kein Ger\u228?t. Als n\u228?chstes wird der vorhandene signierte Treiberstand per Win32_PnPSignedDriver abgefragt. Die Abfrage ist noch offen. Keine Flash- oder Schreiboperationen wurden ausgef\u252?hrt.\par}
+}
