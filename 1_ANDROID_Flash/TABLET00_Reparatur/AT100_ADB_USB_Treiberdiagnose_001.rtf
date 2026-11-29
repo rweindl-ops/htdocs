@@ -83,4 +83,24 @@
 {\pard\li360\f1\fs20 288414541e12317 device\par}
 {\pard\li0\f0\fs24 12.5 Ergebnis: ADB erkennt das Toshiba AT100-100 jetzt erfolgreich als Gerät mit Seriennummer 288414541e12317 und Status „device“. Die USB-/ADB-Treiberhürde ist damit überwunden; eine RSA-Autorisierungsabfrage („unauthorized“) liegt nicht vor. Der ADB-Kommunikationskanal steht.\par}
 {\pard\sa120 12.6 Nächste Projektphase: Mit ausschließlich lesenden ADB-Abfragen den Gerätestand und die vorhandene Recovery-/Partitionsumgebung erfassen. Noch keine Recovery flashen, keine Partitionen beschreiben und keine ROM-Installation starten. Der erfolgreiche ADB-Test bestätigt nur die Verbindung, nicht die Eignung oder Sicherheit eines bestimmten Recovery-Images oder ROM-Pakets.\par}
+{ \pard\sb240\b\fs30 13. Direkte Geräte- und Partitionsabfrage per ADB (29.11.2026)\par}
+{\pard\sa120 13.1 Die erste lesende ADB-Abfrage war erfolgreich. Gerätemerkmale laut getprop:\par}
+{\pard\li360\f1\fs20 ro.product.model = AT100\par}
+{\pard\li360\f1\fs20 ro.build.fingerprint = TOSHIBA/tostab03/tostab03:3.2.1/HTK55D/36.5.0003:user/release-keys\par}
+{\pard\li360\f1\fs20 ro.build.version.release = 3.2.1\par}
+{\pard\li0\f0\fs24 13.2 Die Ausgabe von /proc/partitions weist folgendes Blockgeräte-Layout aus (Größen in 1-KiB-Blöcken):\par}
+{\pard\li360\f1\fs20 mmcblk0 = 15675392\par}
+{\pard\li360\f1\fs20 mmcblk0p1 = 6144\par}
+{\pard\li360\f1\fs20 mmcblk0p2 = 8192\par}
+{\pard\li360\f1\fs20 mmcblk0p3 = 716800\par}
+{\pard\li360\f1\fs20 mmcblk0p4 = 1048576\par}
+{\pard\li360\f1\fs20 mmcblk0p5 = 2048\par}
+{\pard\li360\f1\fs20 mmcblk0p6 = 143360\par}
+{\pard\li360\f1\fs20 mmcblk0p7 = 3145728\par}
+{\pard\li360\f1\fs20 mmcblk0p8 = 10596352\par}
+{\pard\li360\f1\fs20 mmcblk1 = 15604736\par}
+{\pard\li360\f1\fs20 mmcblk1p1 = 15600370\par}
+{\pard\sa120 13.3 Ergebnis: Das laufende System bestätigt AT100 / tostab03 mit Android 3.2.1 und Build HTK55D.36.5.0003. Die interne eMMC wird als mmcblk0 mit acht Partitionen angezeigt; ein weiteres Blockgerät mmcblk1 mit einer Partition ist vorhanden (entspricht der eingesetzten externen SD-Karte). Die Ausgabe dokumentiert die tatsächlichen Partitionsgrößen, identifiziert aber noch nicht abschließend die Funktion jeder Partition.\\par}
+{\pard\sa120 13.4 Sicherheitsstatus: Es wurden ausschließlich getprop und das Lesen von /proc/partitions ausgeführt. Keine Partition wurde verändert; kein Recovery- oder ROM-Image wurde geschrieben. Nächster sinnvoller Schritt ist die rein lesende Ermittlung der Mountpoints und Dateisysteme bzw. der vorhandenen Recovery-Informationen, bevor ein Flash-Verfahren festgelegt wird.\\par}
+}
 }
