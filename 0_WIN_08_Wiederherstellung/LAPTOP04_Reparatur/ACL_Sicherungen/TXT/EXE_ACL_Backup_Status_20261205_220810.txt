@@ -1,0 +1,8 @@
+﻿Start: 12/05/2026 22:09:35
+Sicherungsumfang: ausschliesslich die in der EXE-Inventur aufgefuehrten EXE-Dateien.
+Inventur-EXE-Anzahl: 1325
+Gesichert wird jeweils die DACL (Access Control List) der einzelnen EXE-Datei.
+Ende: 12/05/2026 22:09:39
+Ergebnis: ERFOLGREICH
+Gesicherte EXE-DACLs: 1325
+Dateigroesse: 192174 Bytes
