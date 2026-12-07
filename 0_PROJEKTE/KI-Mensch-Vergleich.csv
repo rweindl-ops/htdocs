@@ -11,13 +11,17 @@ Systemvoraussetzung,,
 Systemstart,,
 └ Speichereinheit,leer,leer
 Basissystem,wird aufgebaut,wird aufgebaut
-└ Informationsbasis,Betriebssystem,Sinne
+└ Informationsbasis Grundwissen,Betriebssystem,Sinne
 │ └ Fühlen,Druck- und Temperatursensoren,
 │ └ Schmecken,Gassensoren, Zunge Mund
 │ └ Hören,Soundkarte Mikrofon,Ohren
 │ └ Riechen,Chemische Sensoren,Nase
 │ └ Sehen,Grafikkarte Bildschirm Kamera,Augen
 │ └ Sprechen,Soundkarte Lautsprecher,Stimmbänder Mund
-Informationserweiterung
+Systembetrieb,wird erweitert,wird erweitert
+└ Informationserweiterung,,
 │ └ Informationsbasis,Systemkomponenten,Sinne
 │ └ Speichereinheit,Datenspeicher,Gehirn
+└ Informationsverarbeitung,,
+│ └ Wissensabruf,,
+│ └ Wissensanalyse,,
