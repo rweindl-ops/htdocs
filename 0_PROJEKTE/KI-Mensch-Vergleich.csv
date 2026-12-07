@@ -12,8 +12,9 @@ Systemstart,,
 └ Speichereinheit,leer,leer
 Basissystem,wird aufgebaut,wird aufgebaut
 └ Informationsbasis,Betriebssystem,Sinne
-,,Fühlen
-,,Schmecken
-,Soundkarte Lautsprecher Mikrofon,Hören
-,,Riechen 
-,Grafikkarte Bildschirm Kamera,Sehen
+│ └Fühlen,Druck- und Temperatursensoren,
+│ └Schmecken,Gassensoren, Zunge Mund
+│ └Hören,Soundkarte Mikrofon,Ohren
+│ └Riechen,Chmemische Sensoren,Nase
+│ └Sehen,Grafikkarte Bildschirm Kamera,AUgen
+│ └Sprechen,Soundkarte Laustprecher,Stimmbänder Mund
