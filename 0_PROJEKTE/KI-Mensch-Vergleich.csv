@@ -23,5 +23,6 @@ Systembetrieb,wird erweitert,wird erweitert
 │ └ Informationsbasis,Systemkomponenten,Sinne
 │ └ Speichereinheit,Datenspeicher,Gehirn
 └ Informationsverarbeitung,,
-│ └ Wissensabruf,,
-│ └ Wissensanalyse,,
+│ └ Wissensabruf,Datenspeicher,Gehirn
+│ └ Wissensanalyse,Prozessor,Gehirn
+│ └ Analyseergebnis,Datenspeicher,Gehirn
