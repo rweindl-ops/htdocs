@@ -25,4 +25,5 @@ Systembetrieb,wird erweitert,wird erweitert
 └ Informationsverarbeitung,,
 │ └ Wissensabruf,Dateneinheit-Speicher,Gehirn
 │ └ Wissensanalyse,Dateneinheit-Prozessor,Gehirn
+│ └ Analyseweg, IF->THEN->ELSE, Versuch->Irrtum->Erkenntnis
 │ └ Analyseergebnis,Dateneinheit-Datenspeicher,Gehirn
