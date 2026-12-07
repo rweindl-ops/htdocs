@@ -21,8 +21,8 @@ Basissystem,wird aufgebaut,wird aufgebaut
 Systembetrieb,wird erweitert,wird erweitert
 └ Informationserweiterung,,
 │ └ Informationsbasis,Systemkomponenten,Sinne
-│ └ Speichereinheit,Datenspeicher,Gehirn
+│ └ Speichereinheit,Dateneinheit-Datenspeicher,Gehirn
 └ Informationsverarbeitung,,
-│ └ Wissensabruf,Datenspeicher,Gehirn
-│ └ Wissensanalyse,Prozessor,Gehirn
-│ └ Analyseergebnis,Datenspeicher,Gehirn
+│ └ Wissensabruf,Dateneinheit-Speicher,Gehirn
+│ └ Wissensanalyse,Dateneinheit-Prozessor,Gehirn
+│ └ Analyseergebnis,Dateneinheit-Datenspeicher,Gehirn
