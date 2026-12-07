@@ -19,4 +19,5 @@ Basissystem,wird aufgebaut,wird aufgebaut
 │ └ Sehen,Grafikkarte Bildschirm Kamera,Augen
 │ └ Sprechen,Soundkarte Lautsprecher,Stimmbänder Mund
 Informationserweiterung
-└ Speichereinheit,Datenspeicher,Gehirn
+│ └ Informationsbasis,Systemkomponenten,Sinne
+│ └ Speichereinheit,Datenspeicher,Gehirn
