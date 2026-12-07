@@ -15,6 +15,6 @@ Basissystem,wird aufgebaut,wird aufgebaut
 │ └ Fühlen,Druck- und Temperatursensoren,
 │ └ Schmecken,Gassensoren, Zunge Mund
 │ └ Hören,Soundkarte Mikrofon,Ohren
-│ └ Riechen,Chmemische Sensoren,Nase
-│ └ Sehen,Grafikkarte Bildschirm Kamera,AUgen
-│ └ Sprechen,Soundkarte Laustprecher,Stimmbänder Mund
+│ └ Riechen,Chemische Sensoren,Nase
+│ └ Sehen,Grafikkarte Bildschirm Kamera,Augen
+│ └ Sprechen,Soundkarte Lautsprecher,Stimmbänder Mund
